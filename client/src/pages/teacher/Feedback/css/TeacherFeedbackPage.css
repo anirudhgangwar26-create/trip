@@ -1,0 +1,16 @@
+.tfb-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.tfb-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.tfb-comment {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  max-width: 46ch;
+}

@@ -1,0 +1,28 @@
+.squiz-list-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.squiz-list-filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.squiz-list-filters__search {
+  min-width: 0;
+}
+
+.squiz-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+@media (max-width: 820px) {
+  .squiz-list-filters {
+    grid-template-columns: 1fr;
+  }
+}

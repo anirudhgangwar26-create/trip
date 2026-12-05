@@ -1,0 +1,39 @@
+.schools-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.schools-name-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.schools-name-cell__icon {
+  color: var(--color-primary-600);
+  flex-shrink: 0;
+}
+
+.schools-name-cell__sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.schools-counts {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.schools-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.schools-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

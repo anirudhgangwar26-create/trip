@@ -1,0 +1,25 @@
+.faqs-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.faqs-answer-preview {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 4px;
+  max-width: 58ch;
+}
+
+.faqs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.faqs-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

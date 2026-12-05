@@ -1,0 +1,195 @@
+.qbuilder-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.qbuilder-summary-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background-color: var(--color-info-bg);
+  color: var(--color-info-text);
+  font-size: var(--text-sm);
+}
+
+.qbuilder-lock-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning-text);
+  font-size: var(--text-sm);
+}
+
+.qbuilder-lock-banner p {
+  font-size: var(--text-xs);
+  margin-top: 2px;
+}
+
+.qbuilder-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.qbuilder-step-btn {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.qbuilder-step-btn--active {
+  background-color: var(--color-primary-600);
+  color: var(--text-inverse);
+  border-color: var(--color-primary-600);
+}
+
+.qbuilder-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+}
+
+.qbuilder-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qbuilder-bank-import {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.qbuilder-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.qbuilder-q-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.qbuilder-q-item--selected {
+  border-color: var(--color-primary-600);
+  background-color: var(--color-info-bg);
+}
+
+.qbuilder-q-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.qbuilder-q-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.qbuilder-class-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.qbuilder-class-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+
+.qbuilder-class-card--selected {
+  border-color: var(--color-primary-600);
+  background-color: var(--color-info-bg);
+}
+
+.qbuilder-class-meta,
+.qbuilder-empty {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.qbuilder-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.qbuilder-review-item {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.qbuilder-review-item span {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.qbuilder-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.qbuilder-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qbuilder-ready-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-success-text);
+}
+
+@media (max-width: 768px) {
+  .qbuilder-steps,
+  .qbuilder-class-grid,
+  .qbuilder-review-grid {
+    grid-template-columns: 1fr;
+  }
+}

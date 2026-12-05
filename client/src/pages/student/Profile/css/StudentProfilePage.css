@@ -1,0 +1,72 @@
+.sprofile-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sprofile-identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.sprofile-identity__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.sprofile-identity__name {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-1);
+}
+
+.sprofile-identity__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sprofile-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-4);
+}
+
+.sprofile-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  color: var(--text-muted);
+}
+
+.sprofile-detail-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sprofile-detail-label {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.sprofile-detail-row strong {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.sprofile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sprofile-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-2);
+}

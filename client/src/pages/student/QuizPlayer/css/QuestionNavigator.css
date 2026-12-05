@@ -1,0 +1,116 @@
+.qnav {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  position: sticky;
+  top: 88px;
+}
+
+.qnav__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.qnav__header h3 {
+  font-size: var(--text-base);
+}
+
+.qnav__count {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-primary-600);
+}
+
+.qnav__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.qnav__cell {
+  position: relative;
+  height: 40px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.qnav__cell:hover {
+  transform: translateY(-1px);
+}
+
+.qnav__cell--unanswered {
+  background: var(--bg-surface-muted);
+  color: var(--text-secondary);
+}
+
+.qnav__cell--answered {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-text);
+  color: var(--color-success-text);
+}
+
+.qnav__cell--marked {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning-text);
+  color: var(--color-warning-text);
+}
+
+.qnav__cell--current {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+}
+
+.qnav__flag {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+}
+
+.qnav__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+}
+
+.qnav__legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.qnav__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.qnav__swatch--answered {
+  background: var(--color-success-text);
+}
+
+.qnav__swatch--marked {
+  background: var(--color-warning-text);
+}
+
+.qnav__swatch--unanswered {
+  background: var(--border-strong);
+}

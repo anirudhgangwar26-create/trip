@@ -1,0 +1,77 @@
+.snotif-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.snotif-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.snotif-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.snotif-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-muted);
+}
+
+.snotif-item--unread {
+  border-color: var(--color-primary-300);
+  background: var(--color-info-bg);
+}
+
+.snotif-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.snotif-item__main h4 {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.snotif-item__main p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.snotif-item__badges {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.snotif-sub {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.snotif-item__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .snotif-item {
+    flex-direction: column;
+  }
+}
