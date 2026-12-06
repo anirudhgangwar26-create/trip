@@ -4,8 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "./client/node_modules/.bin/vite --config client/vite.config.js client --port=3000 --host=0.0.0.0",
-    "build": "./client/node_modules/.bin/vite build --config client/vite.config.js client",
+    "postinstall": "npm --prefix client install --no-audit --no-fund",
+    "dev": "([ -x client/node_modules/.bin/vite ] || npm --prefix client install --no-audit --no-fund) && ./client/node_modules/.bin/vite --config client/vite.config.js client --port=3000 --host=0.0.0.0",
+    "build": "([ -x client/node_modules/.bin/vite ] || npm --prefix client install --no-audit --no-fund) && ./client/node_modules/.bin/vite build --config client/vite.config.js client",
     "preview": "./client/node_modules/.bin/vite preview --config client/vite.config.js client",
     "clean": "rm -rf dist client/dist server.js",
     "lint": "tsc --noEmit"
