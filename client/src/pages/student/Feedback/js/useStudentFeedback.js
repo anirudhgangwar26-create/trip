@@ -36,15 +36,15 @@ export function useStudentFeedback() {
       setAttemptedQuizzes(uniqueQuizzes);
       setFeedbackList(fbRes.data || []);
 
-      if (!quizId && uniqueQuizzes.length > 0) {
-        setQuizId(uniqueQuizzes[0]._id);
+      if (uniqueQuizzes.length > 0) {
+        setQuizId((prev) => prev || uniqueQuizzes[0]._id);
       }
     } catch (error) {
       toast.error(extractApiError(error, 'Failed to load feedback workspace.'));
     } finally {
       setIsLoading(false);
     }
-  }, [quizId, toast]);
+  }, [toast]);
 
   useEffect(() => {
     loadData();

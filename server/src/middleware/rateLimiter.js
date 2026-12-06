@@ -1,8 +1,9 @@
 import rateLimit from 'express-rate-limit';
+import { env } from '../config/env.js';
 
 export const loginLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 15,
+  max: env.nodeEnv === 'development' ? 50 : 15,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
@@ -15,7 +16,7 @@ export const loginLimiter = rateLimit({
 
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 400,
+  max: env.nodeEnv === 'development' ? 2000 : 400,
   standardHeaders: true,
   legacyHeaders: false,
   message: {
