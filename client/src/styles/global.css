@@ -11,6 +11,10 @@
   gap: var(--space-5);
 }
 
+.bento-grid > * {
+  min-width: 0;
+}
+
 .bento-span-3 {
   grid-column: span 3;
 }
@@ -19,8 +23,16 @@
   grid-column: span 4;
 }
 
+.bento-span-5 {
+  grid-column: span 5;
+}
+
 .bento-span-6 {
   grid-column: span 6;
+}
+
+.bento-span-7 {
+  grid-column: span 7;
 }
 
 .bento-span-8 {
@@ -100,6 +112,8 @@
   .bento-span-4 {
     grid-column: span 6;
   }
+  .bento-span-5,
+  .bento-span-7,
   .bento-span-8 {
     grid-column: span 12;
   }
@@ -108,7 +122,9 @@
 @media (max-width: 768px) {
   .bento-span-3,
   .bento-span-4,
+  .bento-span-5,
   .bento-span-6,
+  .bento-span-7,
   .bento-span-8 {
     grid-column: span 12;
   }
