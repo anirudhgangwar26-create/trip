@@ -149,16 +149,36 @@ export async function startOrResumeAttempt({ student, quizId }) {
   }));
 
   const attemptNumber = totalAttemptsCount + 1;
-  const attempt = await Attempt.create({
-    studentId: student._id,
-    quizId: quiz._id,
-    schoolId: student.schoolId,
-    attemptNumber,
-    startedAt: new Date(),
-    status: ATTEMPT_STATUS.IN_PROGRESS,
-    responses: initialResponses,
-    questionSnapshots,
-  });
+  let attempt;
+  try {
+    attempt = await Attempt.create({
+      studentId: student._id,
+      quizId: quiz._id,
+      schoolId: student.schoolId,
+      attemptNumber,
+      startedAt: new Date(),
+      status: ATTEMPT_STATUS.IN_PROGRESS,
+      responses: initialResponses,
+      questionSnapshots,
+    });
+  } catch (error) {
+    if (error?.code === 11000) {
+      const concurrentAttempt = await Attempt.findOne({
+        studentId: student._id,
+        quizId: quiz._id,
+        schoolId: student.schoolId,
+        status: ATTEMPT_STATUS.IN_PROGRESS,
+      });
+      if (concurrentAttempt) {
+        return {
+          resumed: false,
+          autoSubmitted: false,
+          attempt: sanitizeAttemptPayload(concurrentAttempt, quiz),
+        };
+      }
+    }
+    throw error;
+  }
 
   return {
     resumed: false,

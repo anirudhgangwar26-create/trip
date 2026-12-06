@@ -5,6 +5,18 @@ import { ROUTE_PATHS } from '../../../../routes/routePaths';
 import { attemptService } from '../../../../services/attemptService';
 import { extractApiError } from '../../../../utils/apiError';
 
+const inFlightStarts = new Map();
+
+function startOrShareAttemptRequest(quizId) {
+  if (!inFlightStarts.has(quizId)) {
+    const reqPromise = attemptService.start(quizId).finally(() => {
+      inFlightStarts.delete(quizId);
+    });
+    inFlightStarts.set(quizId, reqPromise);
+  }
+  return inFlightStarts.get(quizId);
+}
+
 export function useQuizPlayer() {
   const { quizId } = useParams();
   const navigate = useNavigate();
@@ -51,7 +63,7 @@ export function useQuizPlayer() {
       try {
         setIsLoading(true);
         setLoadError('');
-        const res = await attemptService.start(quizId);
+        const res = await startOrShareAttemptRequest(quizId);
         if (cancelled) return;
 
         const payload = res.data || {};
