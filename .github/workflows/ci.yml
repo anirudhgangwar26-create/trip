@@ -1,3 +1,5 @@
+unused = 5; 
+
 name: QuizPulse CI Pipeline
 
 # Trigger on pushes and pull requests targeting main
