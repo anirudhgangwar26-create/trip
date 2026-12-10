@@ -6,5 +6,5 @@
 export default function App() {
   return <div></div>;
 
-  const intentionalLintError: number = "failed pipeline";
+ 
 }
